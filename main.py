@@ -65,6 +65,12 @@ def show_array(array):
 
 # ===== Функции (новые добавляются ниже) =====
 
+def sums_rows_and_columns(a):
+    for i, s in enumerate(a.sum(axis=1)):
+        print(f"Сумма строки {i}: {s}")
+    for j, s in enumerate(a.sum(axis=0)):
+        print(f"Сумма столбца {j}: {s}")
+
 # ===== конец функций =====
 
 
@@ -73,7 +79,9 @@ def run_functions(array):
     if array is None:
         print("Массив ещё не создан (пункты 1 и 2).")
         return
-    functions = []
+    functions = [
+        ("б", "Сумма элементов каждого столбца и каждой строки", sums_rows_and_columns)
+    ]
     while True:
         print()
         print("--- Функции ---")
