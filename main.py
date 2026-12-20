@@ -77,6 +77,9 @@ def sums_rows_and_columns(a):
 def sum_above_diagonal(a):
     print(f"Сумма: {np.triu(a, k=1).sum()}")
 
+def count_negative_below_diagonal(a):
+    print(f"Количество: {np.sum(np.tril(a, k=-1) < 0)}")
+
 # ===== конец функций =====
 
 
@@ -88,7 +91,8 @@ def run_functions(array):
     functions = [
         ("а", "Сумма элементов, у которых оба индекса нечётные", sum_odd_indices),
         ("б", "Сумма элементов каждого столбца и каждой строки", sums_rows_and_columns),
-        ("в", "Сумма элементов выше главной диагонали", sum_above_diagonal)
+        ("в", "Сумма элементов выше главной диагонали", sum_above_diagonal),
+        ("г", "Количество отрицательных элементов ниже главной диагонали", count_negative_below_diagonal)
     ]
     while True:
         print()
