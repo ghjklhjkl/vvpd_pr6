@@ -56,7 +56,11 @@ def create_array(size, array):
 
 def show_array(array):
     """Просмотр созданного массива."""
-    print("Пункт пока не реализован.")
+    if array is None:
+        print("Массив ещё не создан (пункты 1 и 2).")
+        return
+    print("Созданный массив:")
+    print(array)
 
 
 def run_functions(array):
