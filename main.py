@@ -26,9 +26,32 @@ def input_size():
 
 
 def create_array(size, array):
-    """Создание массива. Возвращает массив."""
-    print("Пункт пока не реализован.")
-    return array
+    """Создание массива."""
+    if size is None:
+        print("Сначала задайте размер массива (пункт 1).")
+        return array
+    height, width = size
+    while True:
+        print()
+        print("--- Создание массива ---")
+        print("1. Вручную")
+        print("2. Автоматически")
+        print("3. Назад")
+        choice = input("Выберите вариант: ").strip()
+        if choice == "1":
+            new_array = np.zeros((height, width), dtype=int)
+            for i in range(height):
+                for j in range(width):
+                    new_array[i, j] = read_int(f"Элемент [{i}][{j}]: ")
+            print("Массив создан вручную.")
+            return new_array
+        elif choice == "2":
+            print("Массив создан автоматически (случайные числа от 0 до 100).")
+            return np.random.randint(0, 101, size=(height, width))
+        elif choice == "3":
+            return array
+        else:
+            print("Ошибка: выберите пункт от 1 до 3.")
 
 
 def show_array(array):
