@@ -68,6 +68,12 @@ def show_array(array):
 def sum_odd_indices(a):
     print(f"Сумма: {a[1::2, 1::2].sum()}")
 
+def sums_rows_and_columns(a):
+    for i, s in enumerate(a.sum(axis=1)):
+        print(f"Сумма строки {i}: {s}")
+    for j, s in enumerate(a.sum(axis=0)):
+        print(f"Сумма столбца {j}: {s}")
+
 # ===== конец функций =====
 
 
@@ -77,7 +83,8 @@ def run_functions(array):
         print("Массив ещё не создан (пункты 1 и 2).")
         return
     functions = [
-        ("а", "Сумма элементов, у которых оба индекса нечётные", sum_odd_indices)
+        ("а", "Сумма элементов, у которых оба индекса нечётные", sum_odd_indices),
+        ("б", "Сумма элементов каждого столбца и каждой строки", sums_rows_and_columns)
     ]
     while True:
         print()
