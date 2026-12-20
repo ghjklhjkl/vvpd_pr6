@@ -19,8 +19,10 @@ def read_int(num, min_value=None):
 
 def input_size():
     """Ввод размера массива. Возвращает кортеж (высота, ширина)."""
-    print("Пункт пока не реализован.")
-    return None
+    width = read_int("Введите количество элементов по ширине (столбцов): ", 1)
+    height = read_int("Введите количество элементов по высоте (строк): ", 1)
+    print(f"Размер массива установлен: {height} x {width} (строк x столбцов).")
+    return height, width
 
 
 def create_array(size, array):
