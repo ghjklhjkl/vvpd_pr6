@@ -65,6 +65,9 @@ def show_array(array):
 
 # ===== Функции (новые добавляются ниже) =====
 
+def sum_odd_indices(a):
+    print(f"Сумма: {a[1::2, 1::2].sum()}")
+
 # ===== конец функций =====
 
 
@@ -73,7 +76,9 @@ def run_functions(array):
     if array is None:
         print("Массив ещё не создан (пункты 1 и 2).")
         return
-    functions = []
+    functions = [
+        ("а", "Сумма элементов, у которых оба индекса нечётные", sum_odd_indices)
+    ]
     while True:
         print()
         print("--- Функции ---")
