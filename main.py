@@ -80,6 +80,10 @@ def sum_above_diagonal(a):
 def count_negative_below_diagonal(a):
     print(f"Количество: {np.sum(np.tril(a, k=-1) < 0)}")
 
+def swap_first_last_column(a):
+    a[:, [0, -1]] = a[:, [-1, 0]]
+    print(a)
+
 # ===== конец функций =====
 
 
@@ -92,7 +96,9 @@ def run_functions(array):
         ("а", "Сумма элементов, у которых оба индекса нечётные", sum_odd_indices),
         ("б", "Сумма элементов каждого столбца и каждой строки", sums_rows_and_columns),
         ("в", "Сумма элементов выше главной диагонали", sum_above_diagonal),
-        ("г", "Количество отрицательных элементов ниже главной диагонали", count_negative_below_diagonal)
+        ("г", "Количество отрицательных элементов ниже главной диагонали",
+         count_negative_below_diagonal),
+        ("д", "Поменять местами первый и последний столбец", swap_first_last_column)
     ]
     while True:
         print()
