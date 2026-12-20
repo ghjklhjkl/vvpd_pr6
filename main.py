@@ -63,9 +63,34 @@ def show_array(array):
     print(array)
 
 
+# ===== Функции (новые добавляются ниже) =====
+
+# ===== конец функций =====
+
+
 def run_functions(array):
     """Выполнение функций."""
-    print("Пункт пока не реализован.")
+    if array is None:
+        print("Массив ещё не создан (пункты 1 и 2).")
+        return
+    functions = []
+    while True:
+        print()
+        print("--- Функции ---")
+        for letter, title, _ in functions:
+            print(f"{letter}) {title}")
+        print("0. Назад")
+        choice = input("Выберите функцию (букву или номер): ").strip().lower()
+        if choice == "0":
+            return
+        for number, (letter, title, func) in enumerate(functions, start=1):
+            if choice in (letter, str(number)):
+                print()
+                print(f"Результат функции {letter}) {title}:")
+                func(array.copy())
+                break
+        else:
+            print("Ошибка: такой функции нет.")
 
 
 def main():
