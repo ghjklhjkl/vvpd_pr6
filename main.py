@@ -61,7 +61,8 @@ def main():
         elif choice == "4":
             run_functions(array)
         elif choice == "5":
-            print("Выход пока не реализован.")
+            print("Работа программы завершена.")
+            break
         else:
             print("Ошибка: выберите пункт от 1 до 5.")
 
