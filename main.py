@@ -31,7 +31,12 @@ def input_array(size):
     array = np.zeros(size, dtype=int)
     for row in range(height):
         for column in range(width):
-            array[row, column] = read_int(f"Элемент [{row}][{column}]: ")
+            while True:
+                try:
+                    array[row, column] = read_int(f"Элемент [{row}][{column}]: ")
+                    break
+                except OverflowError:
+                    print("Ошибка: число слишком большое по модулю. Повторите ввод.")
     return array
 
 
