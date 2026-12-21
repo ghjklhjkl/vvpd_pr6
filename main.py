@@ -101,6 +101,11 @@ def swap_first_last_column(array):
     return result
 
 
+def transpose_array(array):
+    """Возвращает копию матрицы, в которой строки и столбцы поменялись местами."""
+    return array.T.copy()
+
+
 def print_sum(total):
     print(f"Сумма: {total}")
 
@@ -129,6 +134,7 @@ OPERATIONS = (
      count_negative_below_diagonal, print_count),
     ("д", "Поменять местами первый и последний столбец",
      swap_first_last_column, print),
+    ("е", "Транспонирование матрицы", transpose_array, print),
 )
 
 
